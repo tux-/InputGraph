@@ -18,7 +18,9 @@ public class EvdevManager : IDisposable
 
 	public void Start (List<string> devicePaths)
 	{
-		Stop();
+		if (running) {
+			throw new Exception("Already running");
+		}
 
 		fds.Clear();
 		paths.Clear();

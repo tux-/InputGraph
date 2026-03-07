@@ -17,6 +17,9 @@ public class EvdevListener : IDisposable
 
 	public void Start ()
 	{
+		if (running) {
+			throw new Exception("Already running");
+		}
 		running = true;
 		thread = new Thread(ListenLoop);
 		thread.IsBackground = true;
@@ -26,6 +29,10 @@ public class EvdevListener : IDisposable
 	public void Stop ()
 	{
 		running = false;
+
+		if (thread != null && thread.IsAlive) {
+			thread.Join();
+		}
 	}
 
 	private void ListenLoop ()
